@@ -6,7 +6,7 @@ import (
 )
 
 // Currency December 2026
-var ListOfCurrency = map[string]float64{
+var listOfCurrency = map[string]float64{
 	"RUB": 81.99,  // US Dollar
 	"EUR": 0.93,   // Euro
 	"CNY": 6.69,   // Chinese Yuan
@@ -37,4 +37,5 @@ func GetAllCurrency() {
 		fmt.Printf("%d. %s\n", i+1, cur)
 		time.Sleep(50 * time.Millisecond)
 	}
+	fmt.Println()
 }
