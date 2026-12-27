@@ -14,7 +14,7 @@ RUB, EUR, CNY, GBP, CHF, AED, BYN, TRY, KZT, JPY
 1. Clone the repository:
    ```bash
    git clone https://github.com/aromihsoy/currency_converter
-   cd имя_репозитория
+   cd name_repo
    ```
 
 2. Run the project:
