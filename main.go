@@ -5,5 +5,9 @@ import (
 )
 
 func main() {
-	fmt.Println("")
+	fmt.Println("Welcome, this is a currency converter!")
+	fmt.Println("Here is the list of currencies available for conversion:")
+
+	GetAllCurrency()
+
 }
