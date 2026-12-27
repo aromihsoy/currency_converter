@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -24,17 +25,44 @@ func main() {
 
 			GetAllCurrency() //Prints a list of currencies
 
-			var usd float64
-			fmt.Print("Enter the amount in USD: ")
-			fmt.Scan(&usd)
-			fmt.Println()
+			for {
+				var input_usd string
+				fmt.Print("Enter the amount in USD: ")
+				fmt.Scan(&input_usd)
+				fmt.Println()
 
-			var index int
-			fmt.Println("Select the currency number for conversion from the list above:")
-			fmt.Scan(&index)
-			fmt.Println()
+				usd, err := strconv.ParseFloat(input_usd, 64)
+				if err != nil {
+					fmt.Println("\033[31mError: Invalid input, please enter a number\033[0m\n")
+					continue
+				}
 
-			fmt.Printf("Successfully:\n %.2f = %.2f\n\n", usd, CalculateCurrency(index, usd))
+				if usd <= 0 {
+					fmt.Println("\033[31mError: The value must be greater than 0!\033[0m\n")
+					continue
+				}
+
+				var input_index string
+				fmt.Println("Select the currency number for conversion from the list above:")
+				fmt.Scan(&input_index)
+				fmt.Println()
+
+				index, err := strconv.Atoi(input_index)
+				if err != nil {
+					fmt.Println("\033[31mError: Invalid input, please enter a number\033[0m\n")
+					continue
+				}
+
+				if index <= 0 || index > len(listOfCurrency) {
+					fmt.Println("\033[31mError: Currency not found\033[0m\n")
+					continue
+				}
+
+				currancy_name, result := CalculateCurrency(index, usd)
+
+				fmt.Printf("\033[32mSuccessfully:\n USD -> %s\n%.2f = %.2f\033[0m\n\n", currancy_name, usd, result)
+				break
+			}
 
 		case "exit":
 			return
